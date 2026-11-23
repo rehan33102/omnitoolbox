@@ -48,6 +48,7 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "video-shorts-studio": dynamic(() => import("@/components/media/VideoShortsStudio")),
   "text-diff-checker": dynamic(() => import("@/components/web/TextDiffChecker")),
   "word-counter": dynamic(() => import("@/components/web/WordCounter")),
+  "regex-tester": dynamic(() => import("@/components/web/RegexTester")),
 };
 
 export async function generateStaticParams() {

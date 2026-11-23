@@ -202,6 +202,14 @@ export const TOOLS: Tool[] = [
     keywords: ["word counter", "count words", "character counter", "readability checker", "flesch reading ease", "flesch kincaid", "reading time calculator", "word count tool", "sentence counter", "paragraph counter", "how many words", "text word count", "readability score", "keyword density"],
   },
   {
+    id: "t28", slug: "regex-tester", title: "Regex Tester",
+    tagline: "Test regular expressions live — matches, groups and replace preview",
+    description: "Write a regular expression and test it against your text with live match highlighting, capture-group details and a find-and-replace preview. Includes flags, an error readout and ten common patterns (email, URL, phone, date, IPv4, hex color and more). Everything runs in your browser — your pattern and text never leave your device.",
+    category: "web", href: "/tools/regex-tester", icon: "Regex", image: "/images/tools/regex-tester.jpg", badge: "new",
+    enabled: true, sortOrder: 27, usageCount: 0, updatedAt: "2026-11-23",
+    keywords: ["regex tester", "regular expression tester", "regex test online", "test regex", "regex matcher", "regex checker", "regex playground", "regex validator", "regex replace", "regex capture groups", "regex pattern tester", "regex101 alternative", "online regex tool", "regex debugger"],
+  },
+  {
     id: "t22", slug: "ebook-maker", title: "Ebook Maker",
     tagline: "Free Ebook Maker — create real EPUB & PDF ebooks with text and pictures",
     description: "Create a real ebook online free: add a title, author and designer cover, write chapters with text and picture blocks, pick a professional page theme, and download a genuine EPUB 3 file or a clean paginated PDF. Everything runs in your browser — your book never leaves your device.",
