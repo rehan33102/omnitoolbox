@@ -210,6 +210,14 @@ export const TOOLS: Tool[] = [
     keywords: ["regex tester", "regular expression tester", "regex test online", "test regex", "regex matcher", "regex checker", "regex playground", "regex validator", "regex replace", "regex capture groups", "regex pattern tester", "regex101 alternative", "online regex tool", "regex debugger"],
   },
   {
+    id: "t29", slug: "unix-timestamp-converter", title: "Unix Timestamp Converter",
+    tagline: "Convert Unix timestamps to dates and back — live, with UTC and relative time",
+    description: "Convert any Unix timestamp to a readable date and time — local time, UTC, ISO 8601 and a relative label like \"3 hours ago\" — or pick a date and get its timestamp in seconds and milliseconds. Seconds and milliseconds are detected automatically, with a live ticking clock for the current time. Everything runs in your browser — your dates never leave your device.",
+    category: "web", href: "/tools/unix-timestamp-converter", icon: "Clock", image: "/images/tools/unix-timestamp-converter.jpg", badge: "new",
+    enabled: true, sortOrder: 28, usageCount: 0, updatedAt: "2026-11-30",
+    keywords: ["unix timestamp converter", "timestamp to date", "date to timestamp", "epoch converter", "unix time", "epoch time", "convert timestamp", "unix timestamp to date", "timestamp converter online", "epoch to date", "current unix timestamp", "unix time now", "milliseconds to date", "seconds since epoch"],
+  },
+  {
     id: "t22", slug: "ebook-maker", title: "Ebook Maker",
     tagline: "Free Ebook Maker — create real EPUB & PDF ebooks with text and pictures",
     description: "Create a real ebook online free: add a title, author and designer cover, write chapters with text and picture blocks, pick a professional page theme, and download a genuine EPUB 3 file or a clean paginated PDF. Everything runs in your browser — your book never leaves your device.",

@@ -49,6 +49,7 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType<any>> = {
   "text-diff-checker": dynamic(() => import("@/components/web/TextDiffChecker")),
   "word-counter": dynamic(() => import("@/components/web/WordCounter")),
   "regex-tester": dynamic(() => import("@/components/web/RegexTester")),
+  "unix-timestamp-converter": dynamic(() => import("@/components/web/TimestampConverter")),
 };
 
 export async function generateStaticParams() {
