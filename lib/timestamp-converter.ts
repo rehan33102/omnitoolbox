@@ -96,9 +96,16 @@ export function formatRelative(ms: number, nowMs: number = Date.now()): string {
   if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ${suffix}`;
   const days = Math.floor(hours / 24);
   if (days < 30) return `${days} day${days === 1 ? "" : "s"} ${suffix}`;
-  const months = Math.floor(days / 30.44);
+  // Calendar-aware whole months: day-count division (days / 30.44) reads
+  // 365 days as 11.99 months, so a date 12 calendar months back showed
+  // "11 months ago" instead of "1 year ago". Count real calendar months.
+  const from = new Date(Math.min(ms, nowMs));
+  const to = new Date(Math.max(ms, nowMs));
+  let months =
+    (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+  if (to.getDate() < from.getDate()) months -= 1;
   if (months < 12) return `${months} month${months === 1 ? "" : "s"} ${suffix}`;
-  const years = Math.floor(days / 365.25);
+  const years = Math.floor(months / 12);
   return `${years} year${years === 1 ? "" : "s"} ${suffix}`;
 }
 
