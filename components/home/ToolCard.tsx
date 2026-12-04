@@ -146,9 +146,9 @@ export default function ToolCard({ tool }: { tool: Tool }) {
           {tool.image ? (
             <>
               <Image
-                // ?v=5 cache-busts old tool card images stuck in browser/CDN cache
-                // (sources resized to 800px + recompressed Nov 20 — 88% smaller)
-                src={`${tool.image}?v=5`}
+                // ?v=6 cache-busts old tool card images stuck in browser/CDN cache
+                // (8 card images replaced Dec 5 — clean simple versions; v=5 was Nov 20)
+                src={`${tool.image}?v=6`}
                 alt={tool.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
@@ -206,7 +206,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
           <h3 className="font-display text-lg font-bold tracking-tight leading-snug group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
             {tool.title}
           </h3>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed mt-1.5">{tool.tagline}</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 line-clamp-2 leading-relaxed mt-1.5">{tool.tagline}</p>
 
           {/* Footer row */}
           <div className="mt-auto pt-4 flex items-center justify-between">
@@ -214,7 +214,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
               <span className={cn("size-1.5 rounded-full", s.chipDot)} />
               {s.label}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 group-hover:text-zinc-900 dark:group-hover:text-white group-hover:gap-2 transition-all">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white group-hover:gap-2 transition-all">
               Open <ArrowRight size={14} />
             </span>
           </div>
