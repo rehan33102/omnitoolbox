@@ -227,8 +227,10 @@
  * TOOL CARD AURA — greenish-yellow glow around every tool card.
  * .card-aura  : relative wrapper (in ToolCard) holding the aura layers.
  * .aura-glow : soft blurred lime/yellow/green halo behind the card, breathing.
- * .aura-flash: bright flash that BLINKS when the card scrolls into view
- *               (IntersectionObserver toggles .aura-on on the wrapper).
+ * .aura-flash: soft glow swell that plays ONCE when the card first scrolls
+ *               into view (ToolCard sets .aura-flashed on first entry) —
+ *               a single smooth rise + long fade, never a strobe, never
+ *               re-fired on scroll-back.
  * .aura-ring : travelling light beam around the card edge — conic-gradient
  *               arc rotating via @property --aura-angle (static arc fallback).
  * GPU-friendly: opacity + custom-property only. The ring spins only while
@@ -239,10 +241,12 @@
   50% { opacity: 0.65; }
 }
 @keyframes aura-blink {
-  0% { opacity: 0; transform: scale(0.985); }
-  25% { opacity: 0.95; transform: scale(1.012); }
-  50% { opacity: 0.22; transform: scale(1); }
-  75% { opacity: 0.9; transform: scale(1.012); }
+  /* Smooth single swell (was a harsh double-blink strobe: 0 -> 0.95 -> 0.22
+   * -> 0.9 -> 0 in 1.2s). One gentle rise and a long soft fade, tiny scale
+   * settle — no mid-dip, no jitter. Fires once per card (see ToolCard). */
+  0% { opacity: 0; transform: scale(0.99); }
+  35% { opacity: 0.7; transform: scale(1.003); }
+  70% { opacity: 0.25; transform: scale(1.001); }
   100% { opacity: 0; transform: scale(1); }
 }
 @keyframes aura-ring-spin {
@@ -307,10 +311,13 @@
   background: radial-gradient(ellipse 85% 90% at 50% 50%, rgba(220, 255, 120, 0.85), rgba(250, 204, 21, 0.5) 45%, rgba(74, 222, 128, 0.35) 65%, transparent 78%);
   filter: blur(14px);
   opacity: 0;
+  will-change: opacity, transform;
   z-index: 0;
 }
-.card-aura.aura-on .aura-flash {
-  animation: aura-blink 1.2s ease-out;
+/* Fires once per card (.aura-flashed, set by ToolCard on first entry) —
+ * never re-fires on scroll-back, so no flicker when re-entering view. */
+.card-aura.aura-flashed .aura-flash {
+  animation: aura-blink 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .card-aura .aura-ring {
   inset: -1.5px;

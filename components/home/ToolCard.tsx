@@ -98,19 +98,26 @@ export default function ToolCard({ tool }: { tool: Tool }) {
   // Stagger ambient animations so cards don't pulse in sync (derived from sort order)
   const animDelay = `${((tool.sortOrder ?? 0) % 6) * 1.1}s`;
 
-  // Scroll blink: when the card scrolls into view, .aura-on fires the flash
-  // blink + starts the travelling ring beam; off-screen cards stay cheap.
+  // Scroll flash: smooth single swell that fires ONCE the first time the
+  // card scrolls into view (.aura-flashed) — never re-fires on scroll-back,
+  // so no flicker. .aura-on still toggles with visibility and drives the
+  // travelling ring beam; off-screen cards stay cheap.
   const wrapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [flashed, setFlashed] = useState(false);
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
       setInView(true);
+      setFlashed(true);
       return;
     }
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setFlashed(true);
+      },
       { threshold: 0.12, rootMargin: "0px 0px -5% 0px" }
     );
     io.observe(el);
@@ -120,7 +127,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
   return (
     <div
       ref={wrapRef}
-      className={cn("card-aura h-full", inView && "aura-on")}
+      className={cn("card-aura h-full", inView && "aura-on", flashed && "aura-flashed")}
       style={{ ["--anim-delay" as string]: animDelay }}
     >
       {/* greenish-yellow aura layers — glow + scroll blink flash + travelling ring */}
