@@ -651,3 +651,13 @@ input[type="button"]:disabled {
     filter: none;
   }
 }
+
+/* MOBILE PERF (2nd pass): hero heading glow (blur 30px, pulsing on 3 lines)
+ * + header logo halo (blur 6px, infinite) — the radial gradients already
+ * fade soft, so dropping the filter on phones keeps the look and removes
+ * the per-frame repaint. Placed last so it wins the cascade. */
+@media (max-width: 768px) {
+  .text-glow-wrap::before,
+  .text-fun-hover:hover::before,
+  .logo-glow { filter: none; }
+}

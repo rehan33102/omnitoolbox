@@ -85,7 +85,7 @@ export default function SpotlightPage() {
             <Reveal key={s.title} delay={i * 90}>
               <Card className="h-full relative overflow-hidden group">
                 <div
-                  className={`absolute -top-12 left-1/2 -translate-x-1/2 h-28 w-40 rounded-full bg-gradient-to-b ${s.glow} to-transparent blur-[36px] opacity-60 group-hover:opacity-100 transition-opacity`}
+                  className={`absolute -top-12 left-1/2 -translate-x-1/2 h-28 w-40 rounded-full bg-gradient-to-b ${s.glow} to-transparent blur-[36px] max-md:blur-0 opacity-60 group-hover:opacity-100 transition-opacity`}
                   aria-hidden
                 />
                 <s.icon size={26} className={`${s.accent} mb-4 relative`} />

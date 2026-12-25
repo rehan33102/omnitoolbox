@@ -101,7 +101,7 @@ export default function VoiceoverSpotlightPage() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 90}>
               <Card className="h-full relative overflow-hidden group">
-                <div className={`absolute -top-12 left-1/2 -translate-x-1/2 h-28 w-40 rounded-full bg-gradient-to-b ${f.glow} to-transparent blur-[36px] opacity-60 group-hover:opacity-100 transition-opacity`} aria-hidden />
+                <div className={`absolute -top-12 left-1/2 -translate-x-1/2 h-28 w-40 rounded-full bg-gradient-to-b ${f.glow} to-transparent blur-[36px] max-md:blur-0 opacity-60 group-hover:opacity-100 transition-opacity`} aria-hidden />
                 <f.icon size={26} className={`${f.accent} mb-4 relative`} />
                 <h3 className="font-display font-bold text-lg mb-2 relative">{f.title}</h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed relative">{f.text}</p>
