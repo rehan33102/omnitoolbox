@@ -52,9 +52,9 @@ export default function VoiceoverSpotlightPage() {
       {/* Premium glow field — ember → magenta → purple */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-ink-950" />
-        <div className="absolute -top-40 left-[5%] h-[440px] w-[440px] rounded-full bg-ember-500/25 blur-[80px] animate-glow-drift will-change-transform" />
-        <div className="absolute -top-24 right-[2%] h-[400px] w-[400px] rounded-full bg-magent-500/25 blur-[80px] animate-glow-drift will-change-transform [animation-delay:-4s]" />
-        <div className="absolute top-64 left-1/2 -translate-x-1/2 h-[320px] w-[720px] rounded-full bg-purple-600/20 blur-[90px]" />
+        <div className="absolute -top-40 left-[5%] h-[440px] w-[440px] rounded-full animate-glow-drift" style={{ background: "radial-gradient(circle, rgba(255,122,26,0.30) 0%, rgba(255,122,26,0.13) 45%, transparent 70%)" }} />
+        <div className="absolute -top-24 right-[2%] h-[400px] w-[400px] rounded-full animate-glow-drift [animation-delay:-4s]" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} />
+        <div className="absolute top-64 left-1/2 -translate-x-1/2 h-[320px] w-[720px] rounded-full" style={{ background: "radial-gradient(ellipse, rgba(124,58,237,0.20) 0%, rgba(124,58,237,0.08) 45%, transparent 70%)" }} />
       </div>
 
       <div className="container pt-14 pb-10 md:pt-20 md:pb-14 text-center">
@@ -125,7 +125,7 @@ export default function VoiceoverSpotlightPage() {
       <div className="container pb-16">
         <Reveal className="max-w-3xl mx-auto">
           <div className="rounded-3xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-ember-600/20 via-magent-600/15 to-purple-600/20 p-8 md:p-10 text-center relative overflow-hidden">
-            <div className="absolute -top-20 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-magent-500/25 blur-[80px]" aria-hidden />
+            <div className="absolute -top-20 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} aria-hidden />
             <h2 className="font-condensed uppercase text-3xl md:text-5xl tracking-tight relative">
               Your creations live in <span className="text-gradient-warm">your library</span>
             </h2>

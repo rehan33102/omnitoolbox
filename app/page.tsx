@@ -99,8 +99,8 @@ export default async function HomePage() {
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink-900 p-10 md:p-16 text-center">
             {/* warm glow field */}
             <div className="absolute inset-0 -z-0" aria-hidden>
-              <div className="absolute -top-32 left-1/4 h-64 w-64 rounded-full bg-ember-500/25 blur-[110px] animate-glow-drift" />
-              <div className="absolute -bottom-32 right-1/4 h-64 w-64 rounded-full bg-magent-500/20 blur-[110px] animate-glow-drift [animation-delay:-5s]" />
+              <div className="absolute -top-32 left-1/4 h-80 w-80 rounded-full animate-glow-drift" style={{ background: "radial-gradient(circle, rgba(255,122,26,0.30) 0%, rgba(255,122,26,0.13) 45%, transparent 70%)" }} />
+              <div className="absolute -bottom-32 right-1/4 h-80 w-80 rounded-full animate-glow-drift [animation-delay:-5s]" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} />
             </div>
             <div className="relative">
               <p className="eyebrow justify-center mb-4">One toolbox</p>

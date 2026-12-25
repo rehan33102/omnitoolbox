@@ -138,7 +138,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
       <Card
         className={cn(
           "h-full !p-0 group overflow-hidden relative flex flex-col tool-card-hover glass-shimmer",
-          "transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+          "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
         )}
       >
         {/* Visual band header — AI image when set, else the category gradient + icon tile */}

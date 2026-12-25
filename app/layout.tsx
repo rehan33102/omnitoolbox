@@ -110,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Script
             id="adsense-script"
             async
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076110252638514"
             crossOrigin="anonymous"
           />

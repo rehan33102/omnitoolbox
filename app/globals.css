@@ -176,7 +176,6 @@
 .tool-img-drift {
   animation: tool-img-drift 12s ease-in-out infinite;
   animation-delay: var(--anim-delay, 0s);
-  will-change: transform;
 }
 
 @keyframes tool-img-breathe {
@@ -285,7 +284,6 @@
   background: radial-gradient(ellipse 85% 90% at 50% 50%, rgba(220, 255, 120, 0.85), rgba(250, 204, 21, 0.5) 45%, rgba(74, 222, 128, 0.35) 65%, transparent 78%);
   filter: blur(14px);
   opacity: 0;
-  will-change: opacity, transform;
   z-index: 0;
 }
 /* Fires once per card (.aura-flashed, set by ToolCard on first entry) —
@@ -314,11 +312,22 @@
   animation-duration: 3s;
   opacity: 1;
 }
-/* Mobile: smaller blur to keep scrolling smooth (the ring spin is disabled
- * on phones by the perf block above — the static beam arc stays). */
+/* Perf: ambient motion only while the card is on screen (.aura-on, set by
+ * ToolCard's IntersectionObserver). Off-screen cards do zero animation work. */
+.card-aura:not(.aura-on) .tool-img-drift,
+.card-aura:not(.aura-on) .tool-img-breathe,
+.card-aura:not(.aura-on) .tool-glow,
+.card-aura:not(.aura-on) .aura-glow {
+  animation: none;
+}
+/* Mobile: NO blur filter on aura layers — the radial gradient already fades
+ * soft, so the halo looks unchanged, but blurred layers were the top scroll
+ * repaint cost on phones (30 cards x 2 blurred layers). Ring spin is already
+ * static on phones (perf block above); the beam arc stays visible. */
 @media (max-width: 640px) {
   .card-aura .aura-glow,
-  .card-aura .aura-flash { filter: blur(10px); }
+  .card-aura .aura-flash { filter: none; }
+  .card-aura .aura-glow { opacity: 0.32; }
 }
 
 /*

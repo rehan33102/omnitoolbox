@@ -55,8 +55,8 @@ export default function UsageCounter({ toolCount }: { toolCount: number }) {
         )}
       >
         {/* warm glow accents */}
-        <div className="absolute -top-20 left-1/4 h-40 w-40 rounded-full bg-ember-500/20 blur-[80px] pointer-events-none" aria-hidden />
-        <div className="absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-magent-500/15 blur-[80px] pointer-events-none" aria-hidden />
+        <div className="absolute -top-20 left-1/4 h-56 w-56 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(255,122,26,0.30) 0%, rgba(255,122,26,0.13) 45%, transparent 70%)" }} aria-hidden />
+        <div className="absolute -bottom-20 right-1/4 h-56 w-56 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} aria-hidden />
         <div className="relative grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/5">
           {stats.map((s) => (
             <div key={s.label} className="p-6 md:p-8 text-center">

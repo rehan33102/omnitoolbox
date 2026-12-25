@@ -166,7 +166,7 @@ export default function SmartSearch({
       {/* Glow backdrop on focus */}
       <div
         className={cn(
-          "pointer-events-none absolute -inset-1 rounded-[28px] bg-gradient-to-r from-ember-500/40 via-magent-500/30 to-ember-500/40 blur-xl transition-opacity duration-500",
+          "pointer-events-none absolute -inset-1 rounded-[28px] bg-gradient-to-r from-ember-500/40 via-magent-500/30 to-ember-500/40 blur-md max-md:blur-none transition-opacity duration-500",
           open && query ? "opacity-100" : "opacity-0"
         )}
         aria-hidden

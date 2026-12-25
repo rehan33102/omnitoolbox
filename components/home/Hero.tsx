@@ -19,12 +19,12 @@ const MARQUEE_ITEMS = [
 export default function Hero({ toolCount }: { toolCount: number }) {
   return (
     <section className="relative overflow-hidden">
-      {/* Warm premium glow field — GPU-friendly blurred radial blobs */}
+      {/* Warm premium glow field — radial-gradient blobs (no blur filter: blur repaints every scroll frame on phones) */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-ink-950 dark:bg-ink-950" />
-        <div className="absolute -top-48 left-[8%] h-[420px] w-[420px] rounded-full bg-ember-500/25 blur-[80px] animate-glow-drift will-change-transform" />
-        <div className="absolute -top-24 right-[4%] h-[380px] w-[380px] rounded-full bg-magent-500/20 blur-[80px] animate-glow-drift [animation-delay:-4s] will-change-transform" />
-        <div className="absolute top-40 left-1/2 -translate-x-1/2 h-[300px] w-[700px] rounded-full bg-brand-600/15 blur-[90px]" />
+        <div className="absolute -top-48 left-[8%] h-[420px] w-[420px] rounded-full animate-glow-drift" style={{ background: "radial-gradient(circle, rgba(255,122,26,0.30) 0%, rgba(255,122,26,0.13) 45%, transparent 70%)" }} />
+        <div className="absolute -top-24 right-[4%] h-[380px] w-[380px] rounded-full animate-glow-drift [animation-delay:-4s]" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} />
+        <div className="absolute top-40 left-1/2 -translate-x-1/2 h-[300px] w-[700px] rounded-full" style={{ background: "radial-gradient(ellipse, rgba(124,58,237,0.20) 0%, rgba(124,58,237,0.08) 45%, transparent 70%)" }} />
         {/* faint grid texture */}
         <div
           className="absolute inset-0 opacity-[0.13]"
