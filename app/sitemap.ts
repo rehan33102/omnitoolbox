@@ -29,13 +29,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: { route: string; priority: number; freq: "daily" | "weekly" | "monthly"; section?: "blog" | "directory" }[] = [
     { route: "", priority: 1, freq: "daily" },
-    { route: "/ai-prompt-studio", priority: 0.9, freq: "weekly" },
     { route: "/ai-voiceover", priority: 0.9, freq: "weekly" },
     { route: "/media-tools", priority: 0.9, freq: "weekly" },
     { route: "/pdf-tools", priority: 0.9, freq: "weekly" },
     { route: "/social-tools", priority: 0.9, freq: "weekly" },
     { route: "/web-tools", priority: 0.9, freq: "weekly" },
-    { route: "/ai-directory", priority: 0.9, freq: "daily", section: "directory" },
     { route: "/calculators", priority: 0.9, freq: "weekly" },
     { route: "/download", priority: 0.8, freq: "weekly" },
     { route: "/tutorial", priority: 0.7, freq: "weekly" },
@@ -51,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = staticRoutes
     .filter(({ section }) => (section === "blog" ? toggles.blog : section === "directory" ? toggles.directory : true))
     .map(({ route, priority, freq }) => ({
-      url: serverSiteUrl(route || "/"),
+      url: serverSiteUrl(route),
       lastModified: new Date(),
       changeFrequency: freq,
       priority,

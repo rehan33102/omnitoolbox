@@ -109,7 +109,7 @@ export default async function HomePage() {
                 <span className="text-gradient-warm">One place.</span>
               </h2>
               <p className="text-zinc-400 mt-4 max-w-xl mx-auto">Professional tools for everyday tasks.</p>
-              <Link href="/ai-prompt-studio" className="inline-block mt-8">
+              <Link href="/tools/ai-prompt-studio" className="inline-block mt-8">
                 <Button size="lg" className="!bg-gradient-to-r !from-ember-500 !to-magent-500 hover:!shadow-glow-warm !border-0">
                   Start creating <ArrowRight size={17} />
                 </Button>

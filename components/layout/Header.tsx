@@ -73,7 +73,7 @@ export default function Header() {
               "/pdf-tools": "pdf",
               "/social-tools": "social",
               "/web-tools": "web",
-              "/ai-prompt-studio": "ai",
+              "/tools/ai-prompt-studio": "ai",
               "/ai-voiceover": "ai",
             };
             const cat = categoryMap[l.href];

@@ -20,7 +20,7 @@ function XIcon({ size = 24 }: { size?: number }) {
 
 const COMPANY_LINKS = [
   { href: "/blog", label: "Blog" },
-  { href: "/ai-directory", label: "AI Directory" },
+  { href: "/tools/ai-directory", label: "AI Directory" },
   { href: "/library", label: "Library" },
   { href: "/contact", label: "Contact" },
 ];

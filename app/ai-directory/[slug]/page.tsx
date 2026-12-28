@@ -51,7 +51,7 @@ export default async function ToolDetailPage({ params }: { params: { slug: strin
       ]} />
       <TrackUsage slug={`directory-${tool.slug}`} />
 
-      <Link href="/ai-directory" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-6 transition">
+      <Link href="/tools/ai-directory" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-6 transition">
         <ArrowLeft size={15} /> Back to directory
       </Link>
 

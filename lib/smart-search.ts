@@ -37,7 +37,7 @@ const SITE_PAGES: Tool[] = [
     id: "page-ai-directory", slug: "page-ai-directory", title: "AI Tools Directory",
     tagline: "Discover the best AI tools",
     description: "A curated directory of the best AI tools on the internet.",
-    category: "ai", href: "/ai-directory", icon: "sparkles",
+    category: "ai", href: "/tools/ai-directory", icon: "sparkles",
     keywords: ["ai directory", "directory", "ai tools list", "best ai"],
     enabled: true, sortOrder: 903, usageCount: 0, updatedAt: "",
   },

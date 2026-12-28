@@ -3,13 +3,13 @@ export const SITE_TAGLINE = "A professional toolkit for creators and developers.
 
 export const NAV_LINKS = [
   { href: "/", label: "Home", icon: "Home" },
-  { href: "/ai-prompt-studio", label: "Prompt Studio", icon: "Sparkles" },
+  { href: "/tools/ai-prompt-studio", label: "Prompt Studio", icon: "Sparkles" },
   { href: "/ai-voiceover", label: "AI Voice Cloner", icon: "Mic" },
   { href: "/media-tools", label: "Media Tools", icon: "Image" },
   { href: "/pdf-tools", label: "PDF Tools", icon: "FileText" },
   { href: "/social-tools", label: "Social Tools", icon: "Share2" },
   { href: "/web-tools", label: "Web Tools", icon: "Globe" },
-  { href: "/ai-directory", label: "AI Directory", icon: "LayoutGrid" },
+  { href: "/tools/ai-directory", label: "AI Directory", icon: "LayoutGrid" },
   { href: "/tutorial", label: "Tutorials", icon: "PlayCircle" },
   { href: "/download", label: "Download App", icon: "Download" },
   { href: "/hire-me", label: "Hire Me", icon: "Briefcase" },
