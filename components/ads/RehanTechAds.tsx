@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X, Globe, Palette, Bot } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { waitForPopupSlot } from "@/lib/popup-queue";
 
 const WA_BASE = "https://wa.me/923407560964";
 
@@ -71,11 +72,12 @@ const ADS: RehanAd[] = [
   },
 ];
 
-const SHOW_DELAY_MS = 7000;
-const AUTO_DISMISS_MS = 22000;
+const SHOW_DELAY_MS = 28_000;
+const AUTO_DISMISS_MS = 18_000;
 const EXIT_MS = 340;
 const IDX_KEY = "rt-ads-idx";
 const CLOSED_KEY = "rt-ads-closed";
+const SHOWN_KEY = "rt-ads-shown-session";
 
 const ICONS = { globe: Globe, palette: Palette, bot: Bot } as const;
 
@@ -165,9 +167,16 @@ export default function RehanTechAds() {
     setLeaving(false);
     const p = pathname ?? "/";
     if (isExcludedPath(p)) return;
+    // Once per session total — not on every navigation.
+    try {
+      if (sessionStorage.getItem(SHOWN_KEY)) return;
+    } catch { /* ignore */ }
     const next = pickAd();
     if (!next) return;
-    later(() => {
+    const signal = { cancelled: false };
+    waitForPopupSlot(SHOW_DELAY_MS, signal).then(() => {
+      if (signal.cancelled) return;
+      try { sessionStorage.setItem(SHOWN_KEY, "1"); } catch { /* ignore */ }
       // Re-check exclusion in case the user navigated during the delay.
       setAd((cur) => cur ?? next);
       later(() => {
@@ -178,8 +187,8 @@ export default function RehanTechAds() {
           setLeaving(false);
         }, EXIT_MS);
       }, AUTO_DISMISS_MS);
-    }, SHOW_DELAY_MS);
-    return clearTimers;
+    });
+    return () => { signal.cancelled = true; clearTimers(); };
   }, [pathname, clearTimers, later]);
 
   // Escape closes the ad.
@@ -243,14 +252,11 @@ export default function RehanTechAds() {
 
       {/* Non-blocking container: pointer events reach the page everywhere
           except on the card itself — this ad can never swallow page taps. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-3 sm:justify-end sm:px-0 sm:pb-0">
+      <div data-otb-popup className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-4">
         <div
           role="dialog"
           aria-label={`REHAN TECH — ${ad.service}`}
-          className={`pointer-events-auto w-full max-w-[420px] sm:mr-5 sm:w-[380px] ${
-            // Desktop: sit above the floating WhatsApp button.
-            "sm:mb-24"
-          } ${leaving ? "rt-ad-exit" : "rt-ad-enter"}`}
+          className={`pointer-events-auto w-full max-w-[420px] ${leaving ? "rt-ad-exit" : "rt-ad-enter"}`}
         >
           <div className="relative overflow-hidden rounded-[20px] bg-white shadow-2xl ring-1 ring-black/10 dark:bg-zinc-900 dark:ring-white/10">
             <button

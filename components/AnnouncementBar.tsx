@@ -25,7 +25,8 @@ function isDismissed(id: string): boolean {
 /**
  * Slim site-wide announcement banners rendered at the very top of the page.
  * Data comes from public GET /api/announcement (enabled only, newest first).
- * All enabled announcements render STACKED — each slim, each with its own X.
+ * ONE announcement at a time — dismissing it reveals the next, so the
+ * top of the page never stacks banners on entry.
  * Dismissals persist per announcement id in localStorage, so dismissing one
  * never hides the others, and a newly added announcement shows again.
  *
@@ -71,7 +72,7 @@ export default function AnnouncementBar() {
 
   return (
     <>
-      {announcements.map((a) => {
+      {announcements.slice(0, 1).map((a) => {
         const inner = (
           <>
             <Megaphone size={14} className="shrink-0" aria-hidden />

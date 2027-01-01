@@ -96,6 +96,7 @@ export default function BrandIntro() {
   return (
     <div
       aria-hidden
+      data-otb-intro
       role="presentation"
       className={`otb-intro${leaving ? " otb-intro--leaving" : ""}${reduced ? " otb-intro--reduced" : ""}`}
       onPointerDown={() => {

@@ -7,6 +7,7 @@ import { getViewerId } from "@/hooks/useTrackToolUsage";
 import { createClient } from "@/lib/supabase/client";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
+import { waitForPopupSlot } from "@/lib/popup-queue";
 
 /**
  * Mount-once visitor tracker (mounted once in the root layout by the parent).
@@ -16,7 +17,7 @@ import Button from "@/components/ui/Button";
  * 3. Links identity: when the visitor is logged in (browser Supabase session),
  *    every track POST carries {userId, userEmail, userName}. Anonymous
  *    visitors send nothing extra.
- * 4. Precise location (Google/banking-app style): ~3s after first page load,
+ * 4. Precise location (Google/banking-app style): ~45s after first page load,
  *    the permission state is checked:
  *    - "granted" → capture silently in the background, NO popup at all.
  *    - "denied" → show the re-enable guide card (can't re-prompt natively).
@@ -48,6 +49,17 @@ import Button from "@/components/ui/Button";
  */
 const GUIDE_SHOWN_KEY = "otb-geo-guide-shown";
 const PROMPT_SHOWN_KEY = "otb-geo-prompt-shown";
+const GEO_DISMISSED_KEY = "otb-geo-dismissed-at";
+const GEO_DISMISS_MS = 14 * 24 * 3600 * 1000;
+function geoDismissedRecently(): boolean {
+  try {
+    const at = Number(localStorage.getItem(GEO_DISMISSED_KEY) || "0");
+    return at > 0 && Date.now() - at < GEO_DISMISS_MS;
+  } catch { return false; }
+}
+function rememberGeoDismissal() {
+  try { localStorage.setItem(GEO_DISMISSED_KEY, String(Date.now())); } catch { /* ignore */ }
+}
 
 interface GeoPermissionStatus {
   state: string;
@@ -177,13 +189,14 @@ export default function VisitTracker() {
   }, []);
 
   const maybeShowGuide = () => {
+    if (geoDismissedRecently()) return;
     try {
       if (sessionStorage.getItem(GUIDE_SHOWN_KEY)) return;
       sessionStorage.setItem(GUIDE_SHOWN_KEY, "1");
     } catch {
       return; // storage unavailable — don't nag
     }
-    setShowGuide(true);
+    waitForPopupSlot(0).then(() => setShowGuide(true));
   };
 
   const dismissGeoCards = () => {
@@ -217,7 +230,7 @@ export default function VisitTracker() {
   };
 
   // Precise-location flow (Google/banking-app style on web):
-  // ~3s after first page load, check the permission state:
+  // ~45s after first page load (popup queue: last, never on entry), check the permission state:
   // - "granted" → capture silently in the background, NO popup at all.
   // - "denied" → show the re-enable guide card (can't re-prompt natively).
   // - "prompt" → show our own visible pre-prompt card first (DOM-verifiable);
@@ -275,13 +288,14 @@ export default function VisitTracker() {
     let permStatus: GeoPermissionStatus | null = null;
     const t = setTimeout(() => {
       const showPrePrompt = () => {
+        if (geoDismissedRecently()) return;
         try {
           if (sessionStorage.getItem(PROMPT_SHOWN_KEY)) return;
           sessionStorage.setItem(PROMPT_SHOWN_KEY, "1");
         } catch {
           return;
         }
-        setShowPrompt(true);
+        waitForPopupSlot(0).then(() => setShowPrompt(true));
       };
       if (isInApp) {
         // In-app: skip the unreliable WebView Permissions API entirely and
@@ -324,7 +338,7 @@ export default function VisitTracker() {
       } catch {
         showPrePrompt();
       }
-    }, 3000);
+    }, 45_000);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("focus", recheckPermission);
     return () => {
@@ -350,7 +364,7 @@ export default function VisitTracker() {
     requestPosition(maybeShowGuide);
   };
 
-  const dismissPrompt = () => setShowPrompt(false);
+  const dismissPrompt = () => { rememberGeoDismissal(); setShowPrompt(false); };
 
   // Smart "Try again": re-check the permission state BEFORE requesting, so a
   // tap never silently does nothing. In-app, the Permissions API is
@@ -395,6 +409,7 @@ export default function VisitTracker() {
   };
 
   const dismissGuide = () => {
+    rememberGeoDismissal();
     setShowGuide(false);
     setGuideHint(false);
   };
@@ -426,12 +441,13 @@ export default function VisitTracker() {
     <>
       {showPrompt && (
         <div
-          className="fixed bottom-4 right-4 z-[90] w-[calc(100vw-2rem)] max-w-xs"
+          data-otb-popup
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-4 animate-in slide-in-from-bottom-6 fade-in duration-500"
           data-testid="geo-pre-prompt"
           role="dialog"
           aria-label="Share your location"
         >
-          <Card className="!p-4 shadow-2xl">
+          <Card className="pointer-events-auto w-full max-w-[420px] !p-4 shadow-2xl ring-1 ring-black/5 dark:ring-white/10">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-700 dark:text-brand-300">
                 <MapPin size={18} />
@@ -462,8 +478,8 @@ export default function VisitTracker() {
         </div>
       )}
       {showGuide && (
-        <div className="fixed bottom-4 right-4 z-[90] w-[calc(100vw-2rem)] max-w-xs">
-          <Card className="!p-4 shadow-2xl">
+        <div data-otb-popup className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex justify-center px-3 pb-4 animate-in slide-in-from-bottom-6 fade-in duration-500">
+          <Card className="pointer-events-auto w-full max-w-[420px] !p-4 shadow-2xl ring-1 ring-black/5 dark:ring-white/10">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-700 dark:text-brand-300">
                 <MapPin size={18} />

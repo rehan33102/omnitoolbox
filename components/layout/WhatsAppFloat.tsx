@@ -18,6 +18,12 @@ const REAPPEAR_MS = 7 * 60 * 1000;
 export default function WhatsAppFloat() {
   const { settings } = useSiteSettings();
   const [visible, setVisible] = useState(false);
+  const [entered, setEntered] = useState(false);
+  // Fade in gently ~5s after entry, after the brand intro — never instantly.
+  useEffect(() => {
+    const t = setTimeout(() => setEntered(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const check = () => {
@@ -40,10 +46,10 @@ export default function WhatsAppFloat() {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* ignore */ }
   };
 
-  if (!visible) return null;
+  if (!visible || !entered) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div className="fixed bottom-5 right-5 z-40 animate-in fade-in zoom-in-75 duration-700">
       <div className="relative">
         <button
           onClick={dismiss}
