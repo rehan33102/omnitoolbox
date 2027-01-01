@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: "/calculators", priority: 0.9, freq: "weekly" },
     { route: "/download", priority: 0.8, freq: "weekly" },
     { route: "/tutorial", priority: 0.7, freq: "weekly" },
+    { route: "/spotlight", priority: 0.7, freq: "weekly" },
     { route: "/spotlight/voiceover", priority: 0.7, freq: "monthly" },
     { route: "/blog", priority: 0.8, freq: "daily", section: "blog" },
     { route: "/library", priority: 0.5, freq: "monthly" },

@@ -130,6 +130,23 @@ export default async function ToolPage({ params }: { params: { slug: string } })
 
       <ToolComponent {...extraProps} />
 
+      {/* Internal linking: related tools in the same category (then others)
+          so every tool page links deeper into the site for crawlers/users. */}
+      <section className="mt-16">
+        <h2 className="font-display text-xl font-bold mb-5">Related tools</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[...TOOLS.filter((t) => t.enabled && t.slug !== tool.slug && t.category === tool.category),
+            ...TOOLS.filter((t) => t.enabled && t.slug !== tool.slug && t.category !== tool.category)]
+            .slice(0, 4)
+            .map((t) => (
+              <Link key={t.slug} href={t.href} className="rounded-2xl border border-black/10 dark:border-white/10 p-4 hover:border-black/25 dark:hover:border-white/25 transition">
+                <span className="font-semibold block">{t.title}</span>
+                <span className="text-sm text-zinc-500 dark:text-zinc-400">{t.tagline}</span>
+              </Link>
+            ))}
+        </div>
+      </section>
+
     </div>
   );
 }

@@ -124,6 +124,9 @@ export async function buildMetadata({ title, description, path = "/", keywords =
 
   // 2. Global defaults fill the gaps.
   const def = cfg.defaults;
+  // Strip a trailing brand suffix a page added itself ("| OmniToolBox") so
+  // the template never produces "| OmniToolBox | Omni Tool Box".
+  t = t.replace(/\s*\|\s*(OmniToolBox|Omni Tool Box)\s*$/i, "");
   if (def.titleTemplate.includes("%s") && t && !t.includes(SITE_NAME)) {
     t = def.titleTemplate.replace("%s", t);
   }
