@@ -3,7 +3,9 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { TOOLS, getToolBySlug } from "@/lib/tools-registry";
-import { buildMetadata, softwareAppJsonLd, breadcrumbJsonLd, serverSiteUrl } from "@/lib/seo";
+import { buildMetadata, softwareAppJsonLd, breadcrumbJsonLd, faqJsonLd, serverSiteUrl } from "@/lib/seo";
+import { TOOL_SEO_CONTENT } from "@/lib/tool-seo-content";
+import ToolSeoSection from "@/components/seo/ToolSeoSection";
 import JsonLd from "@/components/seo/JsonLd";
 import TrackUsage from "@/components/analytics/TrackUsage";
 import Badge from "@/components/ui/Badge";
@@ -62,9 +64,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   // Canonical consolidation: the AI Voice Studio card links to /ai-voiceover
   // (its registry href), not /tools/ai-voiceover — so that URL is canonical.
   const canonicalPath = tool.slug === "ai-voiceover" ? "/ai-voiceover" : `/tools/${tool.slug}`;
+  const seo = TOOL_SEO_CONTENT[tool.slug];
   return await buildMetadata({
-    title: `${tool.title} — ${tool.tagline}`,
-    description: tool.description,
+    title: seo?.seoTitle ?? `${tool.title} — ${tool.tagline}`,
+    description: seo?.seoDescription ?? tool.description,
     path: canonicalPath,
     keywords: tool.keywords.slice(0, 12),
     image: tool.image,
@@ -75,6 +78,7 @@ export default async function ToolPage({ params }: { params: { slug: string } })
   const tool = getToolBySlug(params.slug);
   if (!tool || !tool.enabled) notFound();
 
+  const seoContent = TOOL_SEO_CONTENT[tool.slug];
   const ToolComponent = TOOL_COMPONENTS[tool.slug];
   if (!ToolComponent) notFound();
 
@@ -100,6 +104,7 @@ export default async function ToolPage({ params }: { params: { slug: string } })
             { name: "Tools", path: "/#tools" },
             { name: tool.title, path: canonicalPath },
           ]),
+          ...(seoContent ? [faqJsonLd(seoContent.faqs)] : []),
         ]}
       />
       <TrackUsage slug={tool.slug} />
@@ -129,6 +134,8 @@ export default async function ToolPage({ params }: { params: { slug: string } })
       </div>
 
       <ToolComponent {...extraProps} />
+
+      {seoContent && <ToolSeoSection content={seoContent} toolTitle={tool.title} />}
 
       {/* Internal linking: related tools in the same category (then others)
           so every tool page links deeper into the site for crawlers/users. */}

@@ -1,4 +1,6 @@
-import { buildMetadata, softwareAppJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { buildMetadata, softwareAppJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { TOOL_SEO_CONTENT } from "@/lib/tool-seo-content";
+import ToolSeoSection from "@/components/seo/ToolSeoSection";
 import { serverSiteUrl } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import VoiceCloner from "@/components/voice/VoiceCloner";
@@ -19,6 +21,7 @@ export default function AIVoiceoverPage() {
       <JsonLd data={[
         softwareAppJsonLd({ name: "OmniToolBox AI Voice Studio", description: "Free AI voice studio — pick a ready voice or clone your own, generate voiceovers and download MP3.", url: serverSiteUrl("/ai-voiceover"), category: "audio" }),
         breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "AI Voice Studio", path: "/ai-voiceover" }]),
+        faqJsonLd(TOOL_SEO_CONTENT["ai-voiceover"].faqs),
       ]} />
       <TrackUsage slug="ai-voiceover" />
 
@@ -33,6 +36,7 @@ export default function AIVoiceoverPage() {
         </div>
 
         <VoiceCloner />
+        <ToolSeoSection content={TOOL_SEO_CONTENT["ai-voiceover"]} toolTitle="AI Voice Studio" />
       </div>
     </div>
   );
