@@ -24,6 +24,7 @@ const COMPANY_LINKS = [
   { href: "/tools/ai-directory", label: "AI Directory" },
   { href: "/library", label: "Library" },
   { href: "/contact", label: "Contact" },
+  { href: "/admin", label: "Admin Panel" },
 ];
 
 const LEGAL_LINKS = [

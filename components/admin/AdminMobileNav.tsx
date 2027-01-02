@@ -28,6 +28,7 @@ const LINKS = [
 export default function AdminMobileNav() {
   const pathname = usePathname();
   return (
+    <>
     <nav className="md:hidden mb-5 -mx-1 px-1 overflow-x-auto" aria-label="Admin sections">
       <div className="flex gap-2 min-w-max pb-1">
         {LINKS.map((l) => {
@@ -50,5 +51,15 @@ export default function AdminMobileNav() {
         })}
       </div>
     </nav>
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-zinc-950/95 backdrop-blur border-t border-white/10" aria-label="Admin app navigation">
+      <div className="grid grid-cols-5">
+        {LINKS.filter(l=>["/admin","/admin/users","/admin/tools","/admin/analytics/visitors","/admin/settings"].includes(l.href)).map(l=>(
+          <Link key={l.href} href={l.href} className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium", pathname===l.href?"text-brand-400":"text-zinc-400")}>
+            <l.icon size={20}/>{l.label}
+          </Link>))}
+      </div>
+    </nav>
+    <div className="md:hidden h-16" />
+    </>
   );
 }
