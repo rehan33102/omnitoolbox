@@ -117,6 +117,10 @@ export async function getClonerBaseUrl(): Promise<string> {
     raw = (fromKv || process.env.CLONER_API_URL || "").trim();
   }
   if (!raw) raw = await fetchEndpointUrl();
+  if (raw && !(await probeAlive(raw))) {
+    const fresh = await fetchEndpointUrl();
+    if (fresh && fresh !== raw) raw = fresh;
+  }
   if (!raw) return "";
   return raw.replace(/\/+$/, "");
 }
