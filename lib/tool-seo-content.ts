@@ -834,4 +834,21 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoContent> = {
       { question: "Is my book uploaded to a server?", answer: "No. Your ebook is built in your browser and stays on your device." },
     ],
   },
+  "youtube-money-calculator": {
+    seoTitle: "YouTube Money Calculator — Estimate Earnings per 1000 Views",
+    seoDescription: "YouTube money calculator to estimate earnings from views and RPM: monthly and yearly projections, low/mid/high RPM scenarios and currency conversion.",
+    heading: "YouTube Money Calculator — How Much Does YouTube Pay per 1,000 Views?",
+    intro: [
+      "This YouTube money calculator estimates how much a channel can earn from its views. Enter your monthly views and your RPM — revenue per 1,000 views — and it instantly shows estimated earnings per day, per month and per year. For example, 100,000 views at a $2.50 RPM works out to about $250.",
+      "RPM is the figure that matters because it is what the creator actually keeps after YouTube's share, unlike CPM, which is what advertisers pay. RPM varies enormously: a mostly South-Asian audience may see around $1, a mixed global audience $2–$4, and US or European finance and tech audiences $8 or more. Use the low, mid and high scenarios to plan with a range instead of a single guess.",
+    ],
+    howTo: ["Enter your monthly views (or the views you expect).", "Set your RPM with the slider, or tap a low, mid or high preset.", "Read estimated daily, monthly and yearly earnings, and compare RPM scenarios in the table."],
+    useCases: ["Estimating income before starting a YouTube channel", "Comparing earnings across niches and audience countries", "Setting view targets for a monthly income goal", "Planning sponsorship rates against ad revenue"],
+    faqs: [
+      { question: "How much money do 100,000 YouTube views make?", answer: "It depends on RPM. At a $2.50 RPM, 100,000 views earn about $250. At $1 RPM it is $100, and at $8 RPM it is $800 — audience country and niche decide which end you are on." },
+      { question: "What is RPM on YouTube?", answer: "RPM means revenue per mille: what a creator earns for every 1,000 views, after YouTube's share. It includes ad revenue and other monetization, and it is the right number for earnings estimates." },
+      { question: "What is the difference between RPM and CPM?", answer: "CPM is what advertisers pay per 1,000 ad impressions. RPM is what the creator receives per 1,000 total views. RPM is always lower than CPM because not every view shows an ad and YouTube keeps a share." },
+      { question: "Is this an official YouTube earnings forecast?", answer: "No. This is an independent estimate based on the views and RPM you enter. Actual earnings depend on audience location, content, season, ad demand and monetization status — check YouTube Analytics for your real RPM." },
+    ],
+  },
 };

@@ -225,6 +225,14 @@ export const TOOLS: Tool[] = [
     enabled: true, sortOrder: 21, usageCount: 0, updatedAt: "2026-10-16",
     keywords: ["ebook maker", "create ebook online free", "epub maker", "make ebook from text and pictures", "pdf ebook creator", "ebook creator", "epub creator", "make epub", "create epub online", "free ebook maker", "ebook builder", "write ebook online", "book creator", "epub generator", "kindle ebook maker", "self publish ebook free"],
   },
+  {
+    id: "t30", slug: "youtube-money-calculator", title: "YouTube Money Calculator",
+    tagline: "Estimate YouTube earnings from views and RPM",
+    description: "Enter your monthly views and RPM to estimate YouTube earnings per day, month and year, with low, mid and high RPM scenarios and currency conversion. An honest estimate — actual revenue depends on audience country, niche and season.",
+    category: "web", href: "/tools/youtube-money-calculator", icon: "PlayCircle", image: "/images/tools/youtube-money-calculator.jpg", badge: "new",
+    enabled: true, sortOrder: 29, usageCount: 0, updatedAt: "2027-01-02",
+    keywords: ["youtube money calculator", "youtube earnings calculator", "youtube rpm calculator", "how much does youtube pay", "youtube income calculator", "youtube revenue calculator", "100000 views how much money", "youtube pay per 1000 views", "youtube cpm calculator", "estimate youtube earnings", "youtube salary calculator", "how much money for 1 million views"],
+  },
 ];
 
 export const getEnabledTools = (): Tool[] =>

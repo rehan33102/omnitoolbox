@@ -6,16 +6,17 @@ import CurrencyConverter from "@/components/calc/CurrencyConverter";
 import UnitConverter from "@/components/calc/UnitConverter";
 import BmiCalculator from "@/components/calc/BmiCalculator";
 import AgeCalculator from "@/components/calc/AgeCalculator";
+import YoutubeMoneyCalculator from "@/components/calc/YoutubeMoneyCalculator";
 import TrackUsage from "@/components/analytics/TrackUsage";
 import Badge from "@/components/ui/Badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/Tabs";
 
 export async function generateMetadata() {
   return buildMetadata({
-    title: "Free Calculators — Currency, Unit, BMI & Age Calculator",
+    title: "Calculators — Currency, Unit, BMI, Age & YouTube Money Calculator",
     description: "Online calculators: live currency converter (USD, PKR, EUR, USDT…), unit converter, BMI & calorie calculator, age calculator. Instant results.",
     path: "/calculators",
-    keywords: ["currency converter", "usd to pkr", "unit converter", "bmi calculator", "calorie calculator", "age calculator", "free calculators"],
+    keywords: ["currency converter", "usd to pkr", "unit converter", "bmi calculator", "calorie calculator", "age calculator", "free calculators", "youtube money calculator", "youtube earnings calculator"],
   });
 }
 
@@ -58,11 +59,13 @@ export default function CalculatorsPage() {
           <TabsTrigger value="unit"> Units</TabsTrigger>
           <TabsTrigger value="bmi"> BMI & Calories</TabsTrigger>
           <TabsTrigger value="age"> Age</TabsTrigger>
+          <TabsTrigger value="youtube"> YouTube Money</TabsTrigger>
         </TabsList>
         <TabsContent value="currency" id="currency"><CurrencyConverter /></TabsContent>
         <TabsContent value="unit" id="unit"><UnitConverter /></TabsContent>
         <TabsContent value="bmi" id="bmi"><BmiCalculator /></TabsContent>
         <TabsContent value="age" id="age"><AgeCalculator /></TabsContent>
+        <TabsContent value="youtube" id="youtube"><YoutubeMoneyCalculator /></TabsContent>
       </Tabs>
 
     </div>
