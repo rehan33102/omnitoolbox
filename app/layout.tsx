@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   description: `${SITE_TAGLINE} AI prompt studio, image converter & compressor, fancy text stylizer, bio generator, hashtag finder and more.`,
   keywords: ["ai tools", "prompt generator", "image converter", "image compressor", "fancy text generator", "hashtag generator", "free online tools"],
   authors: [{ name: SITE_NAME }],
+  verification: { google: "I6oYO7Z5GE27fmqygFqVtWE9IOELheIF3DLuvM1dz78" },
   openGraph: {
     type: "website",
     locale: "en_US",
