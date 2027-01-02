@@ -19,6 +19,7 @@ function XIcon({ size = 24 }: { size?: number }) {
 }
 
 const COMPANY_LINKS = [
+  { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/tools/ai-directory", label: "AI Directory" },
   { href: "/library", label: "Library" },
@@ -28,6 +29,7 @@ const COMPANY_LINKS = [
 const LEGAL_LINKS = [
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Service" },
+  { href: "/cookies", label: "Cookie Policy" },
 ];
 
 export default function Footer() {

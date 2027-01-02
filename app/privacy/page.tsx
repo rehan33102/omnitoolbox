@@ -24,11 +24,11 @@ const SECTIONS = [
   },
   {
     h: "Cookies",
-    p: "We use essential cookies only: a session cookie to keep you signed in (if you use an account) and a theme preference cookie. No advertising cookies are set by us directly.",
+    p: "We use essential cookies for sign-in sessions and theme preference. Advertising on this site is served by Google AdSense; Google and its partners may use cookies to serve and measure ads. See our Cookie Policy at /cookies for details and controls.",
   },
   {
     h: "Third-party services",
-    p: "Pages may load fonts (Google Fonts) and, in the future, advertising scripts (e.g. Google AdSense) which have their own privacy policies. The background remover downloads its AI model from a public CDN on first use.",
+    p: "Pages load Google Fonts and Google AdSense advertising, each governed by Google\u2019s privacy policy. The background remover downloads its AI model from a public CDN on first use; your image itself is processed in your browser.",
   },
   {
     h: "Your rights",
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
   return (
     <div className="container py-10 max-w-3xl">
       <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Privacy Policy</h1>
-      <p className="text-sm text-zinc-500 mb-8">Effective: October 2026</p>
+      <p className="text-sm text-zinc-500 mb-8">Effective: January 2027</p>
       <div className="space-y-4">
         {SECTIONS.map((s) => (
           <Card key={s.h}>

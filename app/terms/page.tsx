@@ -12,7 +12,7 @@ export async function generateMetadata() {
 const SECTIONS = [
   {
     h: "Free to use",
-    p: "All tools on OmniToolBox are free for personal and commercial use. No signup is required for core features, and we do not place watermarks on your outputs.",
+    p: "OmniToolBox tools are available for personal and commercial use, and outputs carry no OmniToolBox watermark. The platform is supported by advertising.",
   },
   {
     h: "Fair use",
@@ -44,7 +44,7 @@ export default function TermsPage() {
   return (
     <div className="container py-10 max-w-3xl">
       <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Terms of Service</h1>
-      <p className="text-sm text-zinc-500 mb-8">Effective: October 2026</p>
+      <p className="text-sm text-zinc-500 mb-8">Effective: January 2027</p>
       <div className="space-y-4">
         {SECTIONS.map((s) => (
           <Card key={s.h}>
