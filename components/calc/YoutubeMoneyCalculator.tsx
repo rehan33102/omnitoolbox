@@ -25,7 +25,10 @@ export default function YoutubeMoneyCalculator() {
   const [currency, setCurrency] = usePersistentState("otb-yt-currency", "USD");
 
   const cur = CURRENCIES[currency] ?? CURRENCIES.USD;
-  const v = Math.max(0, Number(views) || 0);
+  const viewsNum = Number(String(views).replace(/[^0-9.]/g,""));
+  const v = Math.max(0, viewsNum || 0);
+  const viewsError = views.trim()==="" ? "Enter monthly views." : (!isFinite(viewsNum)||viewsNum<0 ? "Views must be 0 or more." : "");
+  const rpmError = rpm.trim()==="" ? "Enter RPM." : (Number(rpm)<0||!isFinite(Number(rpm)) ? "RPM must be 0 or more." : "");
   const r = Math.max(0, Number(rpm) || 0);
 
   const calc = useMemo(() => {
@@ -43,7 +46,7 @@ export default function YoutubeMoneyCalculator() {
 
   const stat = (label: string, value: string) => (
     <div className="glass rounded-xl px-4 py-3 text-center">
-      <p className="font-mono text-xl font-bold text-zinc-900 dark:text-white">{value}</p>
+      <p className="font-mono tabular-nums text-xl font-bold text-zinc-900 dark:text-white">{value}</p>
       <p className="text-[11px] text-zinc-500 mt-0.5">{label}</p>
     </div>
   );
@@ -59,12 +62,12 @@ export default function YoutubeMoneyCalculator() {
         <label className="block">
           <span className="text-sm text-zinc-600 dark:text-zinc-400">Monthly views</span>
           <input
-            type="number" min={0} value={views}
-            onChange={(e) => setViews(e.target.value)}
+            type="text" inputMode="numeric" value={views===""?"":Number(String(views).replace(/[^0-9]/g,"")||0).toLocaleString()}
+            onChange={(e) => setViews(e.target.value.replace(/[^0-9]/g,""))}
             className="mt-1.5 w-full glass rounded-xl px-4 py-3.5 text-lg outline-none focus:border-brand-500/60"
-            placeholder="100000"
+            placeholder="100,000" aria-invalid={!!viewsError}
           />
-        </label>
+        {viewsError && <span className="block text-sm text-red-500 mt-1">{viewsError}</span>}</label>
 
         <div>
           <div className="flex items-center justify-between">
@@ -78,9 +81,9 @@ export default function YoutubeMoneyCalculator() {
           <input
             type="range" min={0.2} max={20} step={0.1} value={Math.min(20, r || 0.2)}
             onChange={(e) => setRpm(e.target.value)}
-            className="w-full mt-3 accent-emerald-500"
+            className="w-full mt-3 accent-emerald-500" aria-invalid={!!rpmError}
           />
-          <div className="grid grid-cols-3 gap-2 mt-3">
+          {rpmError && <p className="text-sm text-red-500 mt-1">{rpmError}</p>}<div className="grid grid-cols-3 gap-2 mt-3">
             {PRESETS.map((p) => (
               <button
                 key={p.label} type="button" onClick={() => setRpm(String(p.rpm))}

@@ -66,8 +66,8 @@ export default function Footer() {
     : undefined;
 
   return (
-    <footer className="border-t border-black/10 dark:border-white/10 mt-16">
-      <div className="container py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-black/10 dark:border-white/10 mt-10">
+      <div className="container py-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         {/* Brand + social */}
         <div>
           <Link href="/" className="flex items-center gap-3 mb-3">

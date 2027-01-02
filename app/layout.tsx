@@ -82,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${inter.variable} ${display.variable} ${condensed.variable} min-h-screen flex flex-col`}>
         <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <ToastProvider>
             <ServiceWorkerRegister />
             {/* BrandIntro 2026-10-19: premium animated brand intro, once per session */}

@@ -9,12 +9,13 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 export default function AgeCalculator() {
   const [dob, setDob] = usePersistentState("otb-age-calc", "2000-01-01");
+  const [ageAt, setAgeAt] = usePersistentState("otb-age-at", new Date().toISOString().split("T")[0]);
 
   const calc = useMemo(() => {
     if (!dob) return null;
     const birth = new Date(dob + "T00:00:00");
-    if (isNaN(birth.getTime()) || birth > new Date()) return null;
-    const now = new Date();
+    const now = new Date((ageAt||new Date().toISOString().split("T")[0]) + "T00:00:00");
+    if (isNaN(birth.getTime()) || isNaN(now.getTime()) || birth > now) return null;
 
     let years = now.getFullYear() - birth.getFullYear();
     let months = now.getMonth() - birth.getMonth();
@@ -43,7 +44,7 @@ export default function AgeCalculator() {
     const turning = next.getFullYear() - birth.getFullYear();
 
     return { years, months, days, totalDays, totalHours, totalMinutes, bornOn, daysToBday, turning, nextDate: next };
-  }, [dob]);
+  }, [dob, ageAt]);
 
   const stat = (label: string, value: string) => (
     <div className="glass rounded-xl px-4 py-3 text-center">
@@ -64,8 +65,11 @@ export default function AgeCalculator() {
           value={dob}
           max={new Date().toISOString().split("T")[0]}
           onChange={(e) => setDob(e.target.value)}
-          className="w-full glass rounded-xl px-4 py-3.5 text-lg outline-none focus:border-brand-500/60 [color-scheme:dark]"
+          className="w-full glass rounded-xl px-4 py-3.5 text-lg outline-none focus:border-brand-500/60 "
         />
+        <label className="block"><span className="text-sm text-zinc-600 dark:text-zinc-400">Age at date</span>
+        <input type="date" value={ageAt} onChange={(e)=>setAgeAt(e.target.value)} className="mt-1.5 w-full glass rounded-xl px-4 py-3.5 text-lg outline-none focus:border-brand-500/60" /></label>
+        {dob && ageAt && dob > ageAt && <p className="text-sm text-red-500">Age-at date must be on or after date of birth.</p>}
         <p className="text-[11px] text-zinc-500">
           Everything is calculated instantly in your browser — your birth date never leaves this page.
         </p>

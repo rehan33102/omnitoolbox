@@ -22,7 +22,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
     return () => cancelAnimationFrame(raf);
   }, [visible, to]);
 
-  return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
+  return <span ref={ref}>{to>0?val.toLocaleString()+suffix:"—"}</span>;
 }
 
 export default function UsageCounter({ toolCount }: { toolCount: number }) {
@@ -50,14 +50,14 @@ export default function UsageCounter({ toolCount }: { toolCount: number }) {
       <div
         ref={ref}
         className={cn(
-          "reveal-scale relative overflow-hidden rounded-3xl border border-white/10 bg-ink-900",
+          "reveal-scale relative overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-ink-900",
           visible && "is-visible"
         )}
       >
         {/* warm glow accents */}
         <div className="absolute -top-20 left-1/4 h-56 w-56 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(255,122,26,0.30) 0%, rgba(255,122,26,0.13) 45%, transparent 70%)" }} aria-hidden />
         <div className="absolute -bottom-20 right-1/4 h-56 w-56 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(255,45,120,0.26) 0%, rgba(255,45,120,0.11) 45%, transparent 70%)" }} aria-hidden />
-        <div className="relative grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/5">
+        <div className="relative grid grid-cols-2 divide-x divide-y md:divide-y-0 divide-black/5 dark:divide-white/5">
           {stats.map((s) => (
             <div key={s.label} className="p-6 md:p-8 text-center">
               <p className="font-condensed text-4xl md:text-5xl text-gradient-warm tracking-tight">{s.value}</p>

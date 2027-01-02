@@ -72,7 +72,7 @@ const ADS: RehanAd[] = [
   },
 ];
 
-const SHOW_DELAY_MS = 28_000;
+const SHOW_DELAY_MS = 60_000;
 const AUTO_DISMISS_MS = 18_000;
 const EXIT_MS = 340;
 const IDX_KEY = "rt-ads-idx";

@@ -14,8 +14,8 @@ const STORAGE_KEY = "otb-intro-seen-v3";
  * 4.7–5.7s   veil settles to dark, overlay fades out
  * Tap/click anywhere (or any key) skips instantly.
  */
-const LEAVE_AT_MS = 5200;
-const DONE_AT_MS = 5750;
+const LEAVE_AT_MS = 1100;
+const DONE_AT_MS = 1450;
 const REDUCED_MS = 700;
 const REDUCED_LEAVE_AT_MS = 250;
 

@@ -302,8 +302,7 @@ export default function VisitTracker() {
         // go straight to the pre-prompt. Tapping "Share location" hands off
         // to the native Android permission dialog via getCurrentPosition;
         // the native side evaluates the REAL permission every time.
-        showPrePrompt();
-        return;
+        return; // no unsolicited location prompt
       }
       try {
         if (perms?.query) {
@@ -326,18 +325,15 @@ export default function VisitTracker() {
                 // Can't re-prompt; the guide is the correct pattern. From a
                 // plain website there is no settings deep link; inside the
                 // app the guide offers "Open Settings" via the native bridge.
-                maybeShowGuide();
+                /* denied: stay silent */
               } else {
-                showPrePrompt();
+                /* prompt: stay silent until user explicitly asks */
               }
             })
-            .catch(() => showPrePrompt());
-        } else {
-          showPrePrompt();
+            .catch(() => {});
         }
       } catch {
-        showPrePrompt();
-      }
+        }
     }, 45_000);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("focus", recheckPermission);
